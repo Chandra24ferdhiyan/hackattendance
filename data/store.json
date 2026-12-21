@@ -1,0 +1,896 @@
+{
+  "lecturers": [
+    {
+      "id": "dsn_01",
+      "nidn": "0512088501",
+      "name": "Dr. Budi Santoso, S.Kom., M.Cs.",
+      "email": "budi.santoso@uty.ac.id",
+      "faculty": "Fakultas Sains & Teknologi",
+      "department": "Informatika",
+      "passwordHash": "10089c7398f33b9aa448803021111914:4a557609886b10edb1182e5d4ba79deade9ac983e178c975d0e3d64141ac0a2ec3f017bfbc1000249c581745d9d23e7e25585e7f9e0bea9b3a2cb09ed70dab6a"
+    }
+  ],
+  "authTokens": {
+    "0ac7f5baaeee6025270f1c32525e0c00ed1f15aee676a2f6": "dsn_01",
+    "c3e365e3747880adaba6c001b631d76350f152d77d7ca8fb": "dsn_01",
+    "fe8e01c8e7c10a0426316275fa35d70b35bb08c3bf692154": "dsn_01",
+    "d383bb9c97c781c9d5e3a3b5704ce1257f79d3a56f9c7e06": "dsn_01",
+    "8b4d0a86e46cb670ceccd9f92bb1c252fc4df022a9d89a3e": "dsn_01",
+    "909b51b62b10503fb10ffdbf6931e7d3207689d03ddfaeed": "dsn_01"
+  },
+  "courses": [
+    {
+      "id": "mk_pweb_a",
+      "code": "INF2401",
+      "name": "Pemrograman Web Lanjut",
+      "className": "A",
+      "sks": 3,
+      "semester": "Ganjil 2026/2027",
+      "day": "Senin",
+      "startTime": "08:00",
+      "endTime": "10:30",
+      "room": "Lab Komputer D.201",
+      "program": "S1 Informatika",
+      "lecturerId": "dsn_01"
+    },
+    {
+      "id": "mk_bd_b",
+      "code": "INF2405",
+      "name": "Basis Data Terdistribusi",
+      "className": "B",
+      "sks": 3,
+      "semester": "Ganjil 2026/2027",
+      "day": "Selasa",
+      "startTime": "10:45",
+      "endTime": "13:15",
+      "room": "Gedung A.304",
+      "program": "S1 Informatika",
+      "lecturerId": "dsn_01"
+    },
+    {
+      "id": "mk_rpl_c",
+      "code": "INF2412",
+      "name": "Rekayasa Perangkat Lunak",
+      "className": "C",
+      "sks": 2,
+      "semester": "Ganjil 2026/2027",
+      "day": "Kamis",
+      "startTime": "13:30",
+      "endTime": "15:10",
+      "room": "Gedung B.208",
+      "program": "S1 Informatika",
+      "lecturerId": "dsn_01"
+    },
+    {
+      "id": "mk_127685",
+      "code": "127685",
+      "name": "MAR TEO",
+      "className": "",
+      "sks": 3,
+      "semester": "Ganjil 2026/2027",
+      "day": "Senin",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "room": "-",
+      "program": "S1 Informatika",
+      "lecturerId": "dsn_01"
+    },
+    {
+      "id": "mk_f29ae702881c",
+      "code": "127567",
+      "name": "PP",
+      "className": "",
+      "sks": 3,
+      "semester": "",
+      "day": "Senin",
+      "startTime": "18:40",
+      "endTime": "20:00",
+      "room": "-",
+      "program": "",
+      "lecturerId": "dsn_01"
+    }
+  ],
+  "students": [
+    {
+      "id": "mhs_5220411001",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411001",
+      "name": "Adi Pratama Putra",
+      "email": "5220411001@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411002",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411002",
+      "name": "Bima Arya Wijaya",
+      "email": "5220411002@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411003",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411003",
+      "name": "Citra Dewi Lestari",
+      "email": "5220411003@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411004",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411004",
+      "name": "Dimas Wahyu Nugroho",
+      "email": "5220411004@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411005",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411005",
+      "name": "Eka Putri Ramadhani",
+      "email": "5220411005@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411006",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411006",
+      "name": "Fajar Siddiq Hidayat",
+      "email": "5220411006@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411007",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411007",
+      "name": "Gita Maharani",
+      "email": "5220411007@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411008",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411008",
+      "name": "Hendra Kusuma",
+      "email": "5220411008@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411009",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411009",
+      "name": "Intan Permata Sari",
+      "email": "5220411009@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411010",
+      "courseId": "mk_pweb_a",
+      "nim": "5220411010",
+      "name": "Joko Susilo",
+      "email": "5220411010@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411011",
+      "courseId": "mk_bd_b",
+      "nim": "5220411011",
+      "name": "Karina Azzahra",
+      "email": "5220411011@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411012",
+      "courseId": "mk_bd_b",
+      "nim": "5220411012",
+      "name": "Lukman Hakim",
+      "email": "5220411012@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411013",
+      "courseId": "mk_bd_b",
+      "nim": "5220411013",
+      "name": "Maya Kartika",
+      "email": "5220411013@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411014",
+      "courseId": "mk_bd_b",
+      "nim": "5220411014",
+      "name": "Naufal Rafi Pratama",
+      "email": "5220411014@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411015",
+      "courseId": "mk_bd_b",
+      "nim": "5220411015",
+      "name": "Olivia Natasya",
+      "email": "5220411015@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411016",
+      "courseId": "mk_bd_b",
+      "nim": "5220411016",
+      "name": "Panji Gumilang",
+      "email": "5220411016@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411017",
+      "courseId": "mk_bd_b",
+      "nim": "5220411017",
+      "name": "Qori Aulia Rahman",
+      "email": "5220411017@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411018",
+      "courseId": "mk_bd_b",
+      "nim": "5220411018",
+      "name": "Rizky Maulana",
+      "email": "5220411018@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411019",
+      "courseId": "mk_rpl_c",
+      "nim": "5220411019",
+      "name": "Salsa Bella Puspita",
+      "email": "5220411019@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411020",
+      "courseId": "mk_rpl_c",
+      "nim": "5220411020",
+      "name": "Taufik Hidayatullah",
+      "email": "5220411020@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411021",
+      "courseId": "mk_rpl_c",
+      "nim": "5220411021",
+      "name": "Umi Khasanah",
+      "email": "5220411021@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411022",
+      "courseId": "mk_rpl_c",
+      "nim": "5220411022",
+      "name": "Vino Bastian Putra",
+      "email": "5220411022@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411023",
+      "courseId": "mk_rpl_c",
+      "nim": "5220411023",
+      "name": "Wulan Sari Utami",
+      "email": "5220411023@students.uty.ac.id"
+    },
+    {
+      "id": "mhs_5220411024",
+      "courseId": "mk_rpl_c",
+      "nim": "5220411024",
+      "name": "Yusuf Al-Ghifari",
+      "email": "5220411024@students.uty.ac.id"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "ses_pweb_1",
+      "courseId": "mk_pweb_a",
+      "meetingNo": 1,
+      "date": "2026-12-07",
+      "startTime": "08:00",
+      "endTime": "10:30",
+      "method": "Luring",
+      "topic": "Kontrak Perkuliahan & Arsitektur Web Modern",
+      "notes": "Seluruh mahasiswa mengikuti penjelasan RPS dan pembagian kelompok proyek.",
+      "code": "WEB101",
+      "isOpen": false,
+      "createdAt": "2026-12-07T14:43:08.646Z"
+    },
+    {
+      "id": "ses_pweb_2",
+      "courseId": "mk_pweb_a",
+      "meetingNo": 2,
+      "date": "2026-12-14",
+      "startTime": "08:00",
+      "endTime": "10:30",
+      "method": "Luring",
+      "topic": "REST API Design & Autentikasi JWT",
+      "notes": "Praktikum pembuatan endpoint CRUD dan pengujian dengan Thunder Client.",
+      "code": "WEB202",
+      "isOpen": false,
+      "createdAt": "2026-12-14T14:43:08.646Z"
+    },
+    {
+      "id": "ses_pweb_3",
+      "courseId": "mk_pweb_a",
+      "meetingNo": 3,
+      "date": "2026-12-21",
+      "startTime": "08:00",
+      "endTime": "10:30",
+      "method": "Hybrid",
+      "topic": "Integrasi Database & State Management",
+      "notes": "Sesi presensi sedang dibuka untuk mahasiswa luring maupun daring.",
+      "code": "WEB303",
+      "isOpen": true,
+      "createdAt": "2026-12-21T14:43:08.646Z"
+    },
+    {
+      "id": "ses_bd_1",
+      "courseId": "mk_bd_b",
+      "meetingNo": 1,
+      "date": "2026-12-11",
+      "startTime": "10:45",
+      "endTime": "13:15",
+      "method": "Luring",
+      "topic": "Pengantar Sistem Basis Data Terdistribusi",
+      "notes": "Diskusi arsitektur client-server dan fragmentasi data.",
+      "code": "BDT101",
+      "isOpen": false,
+      "createdAt": "2026-12-11T14:43:08.646Z"
+    },
+    {
+      "id": "ses_bd_2",
+      "courseId": "mk_bd_b",
+      "meetingNo": 2,
+      "date": "2026-12-18",
+      "startTime": "10:45",
+      "endTime": "13:15",
+      "method": "Daring",
+      "topic": "Replikasi Data & Konsistensi (CAP Theorem)",
+      "notes": "Perkuliahan via Zoom Meeting, diikuti sesi tanya jawab.",
+      "code": "BDT202",
+      "isOpen": false,
+      "createdAt": "2026-12-18T14:43:08.646Z"
+    },
+    {
+      "id": "ses_rpl_1",
+      "courseId": "mk_rpl_c",
+      "meetingNo": 1,
+      "date": "2026-12-15",
+      "startTime": "13:30",
+      "endTime": "15:10",
+      "method": "Luring",
+      "topic": "SDLC, Agile Scrum & Analisis Kebutuhan",
+      "notes": "Pembentukan tim scrum dan penyusunan product backlog awal.",
+      "code": "RPL101",
+      "isOpen": false,
+      "createdAt": "2026-12-15T14:43:08.646Z"
+    },
+    {
+      "id": "ses_a2361c4eb5c3",
+      "courseId": "mk_127685",
+      "meetingNo": 7,
+      "date": "2026-12-22",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "method": "Luring",
+      "topic": "Pertemuan 7",
+      "notes": "",
+      "code": "VMKCG4",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:08:22.597Z"
+    },
+    {
+      "id": "ses_d5b8aa7bf36d",
+      "courseId": "mk_f29ae702881c",
+      "meetingNo": 9,
+      "date": "2026-12-21",
+      "startTime": "18:40",
+      "endTime": "20:00",
+      "method": "Luring",
+      "topic": "Pertemuan 9",
+      "notes": "",
+      "code": "127567",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:20:20.295Z"
+    },
+    {
+      "id": "ses_a76a49f68bb7",
+      "courseId": "mk_f29ae702881c",
+      "meetingNo": 9,
+      "date": "2026-12-22",
+      "startTime": "00:00",
+      "endTime": "20:00",
+      "method": "Luring",
+      "topic": "Pertemuan 9",
+      "notes": "",
+      "code": "127567",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:21:07.331Z"
+    },
+    {
+      "id": "ses_1fac949307c7",
+      "courseId": "mk_f29ae702881c",
+      "meetingNo": 10,
+      "date": "2026-12-22",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "method": "Luring",
+      "topic": "Pertemuan 10",
+      "notes": "",
+      "code": "127567",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:40:39.464Z"
+    },
+    {
+      "id": "ses_4602dbe49339",
+      "courseId": "mk_127685",
+      "meetingNo": 8,
+      "date": "2026-12-22",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "method": "Luring",
+      "topic": "Pertemuan 8",
+      "notes": "",
+      "code": "127685",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:46:32.359Z"
+    },
+    {
+      "id": "ses_76f6108e5c3a",
+      "courseId": "mk_127685",
+      "meetingNo": 9,
+      "date": "2026-12-22",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "method": "Luring",
+      "topic": "Pertemuan 9",
+      "notes": "",
+      "code": "127685",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:47:36.636Z"
+    },
+    {
+      "id": "ses_82e0600eeaaf",
+      "courseId": "mk_f29ae702881c",
+      "meetingNo": 11,
+      "date": "2026-12-22",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "method": "Luring",
+      "topic": "Pertemuan 11",
+      "notes": "",
+      "code": "127567",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:49:55.748Z"
+    },
+    {
+      "id": "ses_d77fedbfccec",
+      "courseId": "mk_127685",
+      "meetingNo": 10,
+      "date": "2026-12-22",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "method": "Luring",
+      "topic": "Pertemuan 10",
+      "notes": "",
+      "code": "127685",
+      "isOpen": true,
+      "createdAt": "2026-12-21T18:57:37.770Z"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att_9b9103bf6cab",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411001",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.651Z"
+    },
+    {
+      "id": "att_6dfa94c3e9fa",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411001",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.651Z"
+    },
+    {
+      "id": "att_93fc294a3da1",
+      "sessionId": "ses_pweb_3",
+      "studentId": "mhs_5220411001",
+      "status": "H",
+      "note": "",
+      "source": "qr",
+      "checkedInAt": "2026-12-21T15:01:07.518Z"
+    },
+    {
+      "id": "att_2a3c0c107417",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411002",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.651Z"
+    },
+    {
+      "id": "att_3ed9687c1ce5",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411002",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.651Z"
+    },
+    {
+      "id": "att_cafc7b34f156",
+      "sessionId": "ses_pweb_3",
+      "studentId": "mhs_5220411002",
+      "status": "H",
+      "note": "",
+      "source": "qr",
+      "checkedInAt": "2026-12-21T14:32:08.651Z"
+    },
+    {
+      "id": "att_3e391fbac73e",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411003",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.651Z"
+    },
+    {
+      "id": "att_717cd3198be6",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411003",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.651Z"
+    },
+    {
+      "id": "att_398890fdb0f4",
+      "sessionId": "ses_pweb_3",
+      "studentId": "mhs_5220411003",
+      "status": "H",
+      "note": "",
+      "source": "qr",
+      "checkedInAt": "2026-12-21T14:33:08.651Z"
+    },
+    {
+      "id": "att_a34260a8a42a",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411004",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.651Z"
+    },
+    {
+      "id": "att_d6423934acc5",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411004",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.651Z"
+    },
+    {
+      "id": "att_82a671c7502f",
+      "sessionId": "ses_pweb_3",
+      "studentId": "mhs_5220411004",
+      "status": "H",
+      "note": "",
+      "source": "qr",
+      "checkedInAt": "2026-12-21T14:34:08.651Z"
+    },
+    {
+      "id": "att_edfdd5e299ff",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411005",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.651Z"
+    },
+    {
+      "id": "att_dbe50dfd690b",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411005",
+      "status": "S",
+      "note": "Surat dokter terlampir",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.651Z"
+    },
+    {
+      "id": "att_c28aac24d431",
+      "sessionId": "ses_pweb_3",
+      "studentId": "mhs_5220411005",
+      "status": "H",
+      "note": "",
+      "source": "qr",
+      "checkedInAt": "2026-12-21T14:35:08.651Z"
+    },
+    {
+      "id": "att_e2dc7cde493a",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411006",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.652Z"
+    },
+    {
+      "id": "att_41a1767e9e98",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411006",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.652Z"
+    },
+    {
+      "id": "att_9d6ccf0e5aca",
+      "sessionId": "ses_pweb_3",
+      "studentId": "mhs_5220411006",
+      "status": "H",
+      "note": "",
+      "source": "qr",
+      "checkedInAt": "2026-12-21T14:36:08.652Z"
+    },
+    {
+      "id": "att_56e70a0c3dd9",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411007",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.652Z"
+    },
+    {
+      "id": "att_cd06f18e0e56",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411007",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.652Z"
+    },
+    {
+      "id": "att_2aa3de8feb33",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411008",
+      "status": "I",
+      "note": "Acara keluarga",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.652Z"
+    },
+    {
+      "id": "att_8a39e21f1024",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411008",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.652Z"
+    },
+    {
+      "id": "att_67d3a8c60cce",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411009",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.652Z"
+    },
+    {
+      "id": "att_c5aa6402bba6",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411009",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.652Z"
+    },
+    {
+      "id": "att_b2686270deac",
+      "sessionId": "ses_pweb_1",
+      "studentId": "mhs_5220411010",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-07T17:23:08.652Z"
+    },
+    {
+      "id": "att_ce27ee2b6dc7",
+      "sessionId": "ses_pweb_2",
+      "studentId": "mhs_5220411010",
+      "status": "A",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-14T16:03:08.652Z"
+    },
+    {
+      "id": "att_ba0a2601911e",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411011",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_c06258bad943",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411011",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_c48c3039b210",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411012",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_21eedcc408d9",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411012",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_8ffe8273a244",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411013",
+      "status": "S",
+      "note": "Izin sakit",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_a9f352e3a14e",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411013",
+      "status": "I",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_1dd31beed814",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411014",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_2aedb929cd63",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411014",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_9dce813ae3a7",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411015",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_756912033411",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411015",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_12625db20105",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411016",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_e118a36bdfb1",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411016",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_8266137bb45c",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411017",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_0638c30fbf4a",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411017",
+      "status": "A",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_d4c58862abdd",
+      "sessionId": "ses_bd_1",
+      "studentId": "mhs_5220411018",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-11T21:23:08.652Z"
+    },
+    {
+      "id": "att_65a253f10e80",
+      "sessionId": "ses_bd_2",
+      "studentId": "mhs_5220411018",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-18T20:03:08.652Z"
+    },
+    {
+      "id": "att_5e7458c6a926",
+      "sessionId": "ses_rpl_1",
+      "studentId": "mhs_5220411019",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-16T01:23:08.652Z"
+    },
+    {
+      "id": "att_180eae6d0128",
+      "sessionId": "ses_rpl_1",
+      "studentId": "mhs_5220411020",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-16T01:23:08.652Z"
+    },
+    {
+      "id": "att_bc5825b72d06",
+      "sessionId": "ses_rpl_1",
+      "studentId": "mhs_5220411021",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-16T01:23:08.652Z"
+    },
+    {
+      "id": "att_b24b78d1c81f",
+      "sessionId": "ses_rpl_1",
+      "studentId": "mhs_5220411022",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-16T01:23:08.652Z"
+    },
+    {
+      "id": "att_bdf44d696b88",
+      "sessionId": "ses_rpl_1",
+      "studentId": "mhs_5220411023",
+      "status": "H",
+      "note": "",
+      "source": "dosen",
+      "checkedInAt": "2026-12-16T01:23:08.652Z"
+    },
+    {
+      "id": "att_33ac556b0c32",
+      "sessionId": "ses_rpl_1",
+      "studentId": "mhs_5220411024",
+      "status": "I",
+      "note": "Tugas organisasi",
+      "source": "dosen",
+      "checkedInAt": "2026-12-16T01:23:08.652Z"
+    }
+  ],
+  "globalTokenHash": "a85cb629f526ab63207ad3b15427dd07:b4e7b4aadd36a31675fafcb70b125821ea2a6a2fd767c7afc12b39284343ae1ef05400f133f3eb003a131d6c29c9bd2824fbeadbf0240f9409471e181494135e"
+}
