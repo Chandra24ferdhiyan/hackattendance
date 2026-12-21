@@ -728,6 +728,58 @@
       }
     }
 
+    /* ---- ALAY FOOTER ---- */
+    .alay-footer {
+      margin-top: 26px;
+      text-align: center;
+      padding: 12px 10px 4px;
+    }
+
+    .alay-footer-text {
+      display: inline-block;
+      margin: 0;
+      font-size: clamp(13px, 2.6vw, 17px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      background: linear-gradient(
+        90deg,
+        #ff006e,
+        #ffbe0b,
+        #00f5d4,
+        #00bbf9,
+        #8338ec,
+        #fb5607,
+        #ff006e
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.92)) drop-shadow(0 4px 10px rgba(131, 56, 236, 0.28));
+      animation: alayFooterRainbow 2.2s linear infinite, alayFooterBounce 1.4s ease-in-out infinite;
+    }
+
+    .alay-footer-star {
+      display: inline-block;
+      margin: 0 6px;
+      font-size: 16px;
+      color: #ffbe0b;
+      text-shadow: 0 0 8px #fff, 0 0 12px #ff006e;
+      animation: logoSparkle 0.9s ease-in-out infinite alternate;
+      vertical-align: middle;
+    }
+
+    @keyframes alayFooterRainbow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    @keyframes alayFooterBounce {
+      0%, 100% { transform: translateY(0) scale(1) rotate(-0.8deg); }
+      50% { transform: translateY(-5px) scale(1.04) rotate(0.8deg); }
+    }
+
     /* ---- RESPONSIVE: VERY SMALL PHONES ---- */
     @media (max-width: 360px) {
       .two-col {
@@ -826,6 +878,12 @@
           </div>
         </div>
       </div>
+
+      <footer class="alay-footer">
+        <span class="alay-footer-star" aria-hidden="true">✦</span>
+        <p class="alay-footer-text">SEMOGA PROGRAMMER YANG MEMBUAT DILIMPAHKAN REZEKINYA</p>
+        <span class="alay-footer-star" aria-hidden="true">✦</span>
+      </footer>
     </div>
   </div>
 
