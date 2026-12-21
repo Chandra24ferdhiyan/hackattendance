@@ -1,9 +1,9 @@
 const { URL } = require('url');
-const { handleApi } = require('../server');
+const { handleApi } = require('../lib/handler');
 
 module.exports = async (req, res) => {
   try {
-    const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const url = new URL(req.url, `https://${req.headers.host || 'localhost'}`);
     await handleApi(req, res, url);
   } catch (err) {
     console.error('Vercel API error:', err);

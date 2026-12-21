@@ -1,8 +1,7 @@
 {
   "name": "presensi",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
+  "description": "AKU UTY QR Code Generator",
   "scripts": {
     "start": "node server.js"
   },
