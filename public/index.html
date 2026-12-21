@@ -963,7 +963,15 @@
                 </div>
                 <div class="form-group">
                   <label for="meetingInput">Pertemuan Ke-</label>
-                  <input id="meetingInput" type="number" min="1" max="64" class="form-control" value="1" required />
+                  <div class="course-combo" id="meetingCombo">
+                    <input id="meetingInput" type="number" min="1" max="14" class="form-control" value="1" readonly required style="cursor:pointer;" />
+                    <button type="button" class="course-arrow-btn" id="meetingDropdownBtn" aria-label="Pilih pertemuan 1 sampai 14" aria-expanded="false">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div id="meetingDropdown" class="course-dropdown hidden" role="listbox"></div>
+                  </div>
                 </div>
               </div>
               <button id="genSubmitBtn" type="submit" class="btn btn-primary btn-lg btn-block">Generate Presensi &amp; QR</button>

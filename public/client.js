@@ -32,12 +32,12 @@
     const existing = courses.find(
       (c) => c.code === cleanCode || c.name.toLowerCase() === cleanName.toLowerCase()
     );
-    const nextMeeting = Math.max(Number(meetingNo) + 1 || 1, 1);
+    const nextMeeting = Math.min(14, Math.max(Number(meetingNo) + 1 || 1, 1));
 
     if (existing) {
       existing.name = cleanName;
       existing.code = cleanCode;
-      existing.nextMeetingNo = Math.max(existing.nextMeetingNo || 1, nextMeeting);
+      existing.nextMeetingNo = Math.min(14, Math.max(existing.nextMeetingNo || 1, nextMeeting));
     } else {
       courses.unshift({
         name: cleanName,
@@ -108,6 +108,38 @@
     return courses.find((c) => c.name.toLowerCase() === target);
   }
 
+  function setMeetingDropdownOpen(open) {
+    const combo = $('#meetingCombo');
+    const menu = $('#meetingDropdown');
+    const btn = $('#meetingDropdownBtn');
+    if (!combo || !menu || !btn) return;
+    combo.classList.toggle('open', open);
+    menu.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function renderMeetingOptions() {
+    const menu = $('#meetingDropdown');
+    if (!menu) return;
+    const currentVal = Number($('#meetingInput')?.value) || 1;
+    const items = [];
+    for (let i = 1; i <= 14; i++) {
+      const isActive = i === currentVal;
+      items.push(`
+        <div class="course-dropdown-item${isActive ? ' active' : ''}" data-meeting-val="${i}" role="option" aria-selected="${isActive ? 'true' : 'false'}">
+          <span class="course-dropdown-name">Pertemuan ${i}</span>
+        </div>`);
+    }
+    menu.innerHTML = items.join('');
+    menu.querySelectorAll('[data-meeting-val]').forEach((el) => {
+      el.onclick = () => {
+        $('#meetingInput').value = el.dataset.meetingVal;
+        setMeetingDropdownOpen(false);
+        renderMeetingOptions();
+      };
+    });
+  }
+
   function setDropdownOpen(open) {
     const combo = $('#courseCombo');
     const menu = $('#courseDropdown');
@@ -116,15 +148,17 @@
     combo.classList.toggle('open', open);
     menu.classList.toggle('hidden', !open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) setMeetingDropdownOpen(false);
   }
 
   function fillCourseForm(course) {
     if (!course) return;
     $('#courseInput').value = course.name;
     $('#courseCodeInput').value = course.code;
-    $('#meetingInput').value = course.nextMeetingNo || 1;
+    $('#meetingInput').value = Math.min(14, Math.max(1, Number(course.nextMeetingNo) || 1));
     setDropdownOpen(false);
     renderSuggestions();
+    renderMeetingOptions();
   }
 
   function renderSuggestions() {
@@ -247,9 +281,22 @@
     setDropdownOpen(!isOpen);
   });
 
+  const toggleMeetingDropdown = (e) => {
+    e.stopPropagation();
+    const isOpen = !$('#meetingDropdown').classList.contains('hidden');
+    renderMeetingOptions();
+    if (!isOpen) setDropdownOpen(false);
+    setMeetingDropdownOpen(!isOpen);
+  };
+  $('#meetingDropdownBtn').addEventListener('click', toggleMeetingDropdown);
+  $('#meetingInput').addEventListener('click', toggleMeetingDropdown);
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#courseCombo')) {
       setDropdownOpen(false);
+    }
+    if (!e.target.closest('#meetingCombo')) {
+      setMeetingDropdownOpen(false);
     }
   });
 
@@ -257,7 +304,8 @@
     const matched = matchCourseByName(e.target.value);
     if (matched) {
       $('#courseCodeInput').value = matched.code;
-      $('#meetingInput').value = matched.nextMeetingNo || 1;
+      $('#meetingInput').value = Math.min(14, Math.max(1, Number(matched.nextMeetingNo) || 1));
+      renderMeetingOptions();
     }
   });
 
@@ -294,7 +342,8 @@
       upsertLocalCourse(rawCourse, courseCode, meetingNo);
       activeSession = res.session;
       renderActiveQr();
-      $('#meetingInput').value = meetingNo + 1;
+      $('#meetingInput').value = Math.min(14, meetingNo + 1);
+      renderMeetingOptions();
       toast(`QR Pertemuan ${meetingNo} berhasil dibuat!`, 'success');
     } catch (err) {
       errBox.textContent = err.message;
@@ -351,5 +400,6 @@
   };
 
   renderSuggestions();
+  renderMeetingOptions();
   renderActiveQr();
 })();
