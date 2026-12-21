@@ -108,10 +108,64 @@
     return courses.find((c) => c.name.toLowerCase() === target);
   }
 
+  function fillCourseForm(course) {
+    if (!course) return;
+    $('#courseInput').value = course.name;
+    $('#courseCodeInput').value = course.code;
+    $('#meetingInput').value = course.nextMeetingNo || 1;
+    renderSuggestions();
+  }
+
   function renderSuggestions() {
     $('#courseSuggestions').innerHTML = courses
       .map((c) => `<option value="${esc(c.name)}"></option>`)
       .join('');
+
+    const chipBox = $('#courseChipList');
+    if (!chipBox) return;
+    if (courses.length === 0) {
+      chipBox.innerHTML = '';
+      chipBox.classList.add('hidden');
+      return;
+    }
+
+    const currentName = ($('#courseInput')?.value || '').trim().toLowerCase();
+    chipBox.classList.remove('hidden');
+    chipBox.innerHTML = courses
+      .map((c, idx) => {
+        const isActive = currentName && c.name.toLowerCase() === currentName;
+        return `
+          <span class="course-chip${isActive ? ' active' : ''}" data-select-idx="${idx}" role="button" tabindex="0">
+            <span>${esc(c.name)}</span>
+            <span class="course-chip-del" data-del-idx="${idx}" title="Hapus mata kuliah" aria-label="Hapus ${esc(c.name)}">&times;</span>
+          </span>`;
+      })
+      .join('');
+
+    chipBox.querySelectorAll('[data-select-idx]').forEach((el) => {
+      const idx = Number(el.dataset.selectIdx);
+      const selectCourse = (e) => {
+        if (e.target.closest('[data-del-idx]')) return;
+        fillCourseForm(courses[idx]);
+      };
+      el.onclick = selectCourse;
+      el.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectCourse(e);
+        }
+      };
+    });
+
+    chipBox.querySelectorAll('[data-del-idx]').forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.delIdx);
+        courses.splice(idx, 1);
+        saveLocalCourses();
+        renderSuggestions();
+      };
+    });
   }
 
   function setMode(mode) {
@@ -264,11 +318,17 @@
         method: 'POST',
         body: JSON.stringify({ courseName, qrText }),
       });
-      upsertLocalCourse(res.session.courseName, res.session.courseCode, res.session.meetingNo);
-      activeSession = res.session;
+      upsertLocalCourse(courseName, res.session.courseCode, res.session.meetingNo);
+      const saved = matchCourseByName(courseName) || {
+        name: courseName,
+        code: res.session.courseCode,
+        nextMeetingNo: Number(res.session.meetingNo) + 1,
+      };
+      fillCourseForm(saved);
+      activeSession = { ...res.session, courseName };
       $('#customQrTextInput').value = '';
       renderActiveQr();
-      toast(`${res.session.courseName} (P${res.session.meetingNo}) siap ditampilkan!`, 'success');
+      toast(`${courseName} (P${res.session.meetingNo}) siap & otomatis masuk daftar matkul!`, 'success');
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove('hidden');

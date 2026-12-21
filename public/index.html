@@ -728,6 +728,65 @@
       }
     }
 
+    .course-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .course-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(11, 31, 68, 0.14);
+      box-shadow: 0 2px 6px -2px rgba(11, 31, 68, 0.08);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .course-chip:hover {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(11, 31, 68, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .course-chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .course-chip-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .course-chip-del:hover {
+      opacity: 1;
+      background: rgba(185, 28, 28, 0.16);
+      color: #dc2626;
+    }
+
+    .course-chip.active .course-chip-del:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
     /* ---- ALAY FOOTER ---- */
     .alay-footer {
       margin-top: 26px;
@@ -829,6 +888,7 @@
                 <label for="courseInput">Mata Kuliah</label>
                 <input id="courseInput" list="courseSuggestions" class="form-control" placeholder="Pilih atau ketik nama mata kuliah" required />
                 <datalist id="courseSuggestions"></datalist>
+                <div id="courseChipList" class="course-chips hidden" aria-label="Daftar mata kuliah tersimpan"></div>
               </div>
               <div class="two-col">
                 <div class="form-group">
