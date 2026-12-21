@@ -1,10 +1,53 @@
 (() => {
   const $ = (sel) => document.querySelector(sel);
+  const STORAGE_KEY = 'aku_uty_courses_v1';
 
-  let courses = [];
-  let sessions = [];
-  let activeSessionId = null;
+  let courses = loadLocalCourses();
+  let activeSession = null;
   let activeMode = 'session';
+
+  function loadLocalCourses() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLocalCourses() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
+    } catch {
+      // Ignore storage quota/privacy mode errors
+    }
+  }
+
+  function upsertLocalCourse(name, code, meetingNo) {
+    const cleanName = String(name || '').trim();
+    const cleanCode = String(code || '').trim();
+    if (!cleanName || !cleanCode) return;
+
+    const existing = courses.find(
+      (c) => c.code === cleanCode || c.name.toLowerCase() === cleanName.toLowerCase()
+    );
+    const nextMeeting = Math.max(Number(meetingNo) + 1 || 1, 1);
+
+    if (existing) {
+      existing.name = cleanName;
+      existing.code = cleanCode;
+      existing.nextMeetingNo = Math.max(existing.nextMeetingNo || 1, nextMeeting);
+    } else {
+      courses.unshift({
+        name: cleanName,
+        code: cleanCode,
+        nextMeetingNo: nextMeeting,
+      });
+    }
+    saveLocalCourses();
+    renderSuggestions();
+  }
 
   function todayISO() {
     const d = new Date();
@@ -62,19 +105,12 @@
 
   function matchCourseByName(name) {
     const target = String(name || '').trim().toLowerCase();
-    return courses.find(
-      (c) =>
-        c.name.toLowerCase() === target ||
-        `${c.name}${c.className ? ` (${c.className})` : ''}`.toLowerCase() === target
-    );
+    return courses.find((c) => c.name.toLowerCase() === target);
   }
 
   function renderSuggestions() {
     $('#courseSuggestions').innerHTML = courses
-      .map((c) => {
-        const label = `${c.name}${c.className ? ` (${c.className})` : ''}`;
-        return `<option value="${esc(label)}"></option>`;
-      })
+      .map((c) => `<option value="${esc(c.name)}"></option>`)
       .join('');
   }
 
@@ -92,7 +128,7 @@
 
   function renderActiveQr() {
     const panel = $('#qrPanel');
-    const s = sessions.find((item) => item.id === activeSessionId);
+    const s = activeSession;
     if (!s) {
       panel.innerHTML = `
         <div class="empty-state">
@@ -106,13 +142,14 @@
               <path d="M14 20h6"></path>
             </svg>
           </div>
-          <p>Pilih mata kuliah dan buat presensi untuk menampilkan QR Code.</p>
+          <p>Pilih UTY.</p>
         </div>`;
       return;
     }
 
     const qrUrl = s.qrDataUrl || `/api/generator/${encodeURIComponent(s.id)}/qr?t=${Date.now()}`;
-    const downloadUrl = s.qrSvgDataUrl || qrUrl;
+    const isPng = String(qrUrl).startsWith('data:image/png');
+    const ext = isPng ? 'png' : 'svg';
 
     panel.innerHTML = `
       <div class="qr-course-name">${esc(s.courseName)}</div>
@@ -128,7 +165,7 @@
           </svg>
           <span>Salin Teks Kode</span>
         </button>
-        <a class="btn btn-glass" href="${downloadUrl}" download="qr-${esc(s.courseCode || 'mk')}-p${s.meetingNo}.svg">
+        <a class="btn btn-glass" href="${qrUrl}" download="qr-${esc(s.courseCode || 'mk')}-p${s.meetingNo}.${ext}">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -142,32 +179,19 @@
     $('#copyQrTextBtn').onclick = () => copyText(s.payload, 'Teks kode QR');
   }
 
-  async function loadState() {
-    const prevActive = sessions.find((s) => s.id === activeSessionId);
-    const data = await api('/api/generator/state');
-    courses = data.courses;
-    sessions = data.sessions;
-    if (prevActive) {
-      const idx = sessions.findIndex((s) => s.id === prevActive.id);
-      if (idx === -1) {
-        sessions.unshift(prevActive);
-      } else if (prevActive.qrDataUrl && !sessions[idx].qrDataUrl) {
-        sessions[idx] = {
-          ...sessions[idx],
-          qrDataUrl: prevActive.qrDataUrl,
-          qrSvgDataUrl: prevActive.qrSvgDataUrl,
-        };
-      }
+  function normalizeQrInput(raw) {
+    const trimmed = String(raw || '').trim();
+    if (trimmed.startsWith('U2FsdGVkX1')) {
+      return trimmed.replace(/\s+/g, '');
     }
-    renderSuggestions();
-    renderActiveQr();
+    return trimmed;
   }
 
   $('#courseInput').addEventListener('input', (e) => {
     const matched = matchCourseByName(e.target.value);
     if (matched) {
       $('#courseCodeInput').value = matched.code;
-      $('#meetingInput').value = matched.nextMeetingNo;
+      $('#meetingInput').value = matched.nextMeetingNo || 1;
     }
   });
 
@@ -187,29 +211,25 @@
       return;
     }
 
-    const matched = matchCourseByName(rawCourse);
-    const useMatched = matched && matched.code === courseCode;
     btn.disabled = true;
     btn.textContent = 'Membuat QR...';
     try {
       const res = await api('/api/generator/create', {
         method: 'POST',
         body: JSON.stringify({
-          courseId: useMatched ? matched.id : '',
           courseCode,
-          courseName: useMatched ? matched.name : rawCourse,
+          courseName: rawCourse,
           meetingNo,
           date: today,
           startTime: '00:00',
           endTime: '23:59',
         }),
       });
-      sessions = [res.session, ...sessions.filter((s) => s.id !== res.session.id)];
-      activeSessionId = res.session.id;
+      upsertLocalCourse(rawCourse, courseCode, meetingNo);
+      activeSession = res.session;
       renderActiveQr();
       $('#meetingInput').value = meetingNo + 1;
       toast(`QR Pertemuan ${meetingNo} berhasil dibuat!`, 'success');
-      loadState().catch(() => {});
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove('hidden');
@@ -229,7 +249,7 @@
     errBox.classList.add('hidden');
     const btn = $('#customSubmitBtn');
     const courseName = $('#customCourseNameInput').value.trim();
-    const qrText = $('#customQrTextInput').value.trim();
+    const qrText = normalizeQrInput($('#customQrTextInput').value);
 
     if (!courseName || !qrText) {
       errBox.textContent = 'Nama mata kuliah dan teks kode QR wajib diisi.';
@@ -244,12 +264,11 @@
         method: 'POST',
         body: JSON.stringify({ courseName, qrText }),
       });
-      sessions = [res.session, ...sessions.filter((s) => s.id !== res.session.id)];
-      activeSessionId = res.session.id;
+      upsertLocalCourse(res.session.courseName, res.session.courseCode, res.session.meetingNo);
+      activeSession = res.session;
       $('#customQrTextInput').value = '';
       renderActiveQr();
-      toast(`${res.session.courseName} (P${res.session.meetingNo}) ditambahkan ke presensi!`, 'success');
-      loadState().catch(() => {});
+      toast(`${res.session.courseName} (P${res.session.meetingNo}) siap ditampilkan!`, 'success');
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove('hidden');
@@ -259,8 +278,6 @@
     }
   };
 
-  loadState(true).catch((err) => {
-    $('#genError').textContent = err.message;
-    $('#genError').classList.remove('hidden');
-  });
+  renderSuggestions();
+  renderActiveQr();
 })();

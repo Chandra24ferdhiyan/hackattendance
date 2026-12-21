@@ -283,7 +283,8 @@ async function handleApi(req, res, url) {
   if (pathname === '/api/generator/custom' && method === 'POST') {
     const body = await readJsonBody(req);
     const courseNameInput = String(body.courseName || '').trim();
-    const qrText = String(body.qrText ?? body.payload ?? '').trim();
+    const rawQrText = String(body.qrText ?? body.payload ?? '').trim();
+    const qrText = rawQrText.startsWith('U2FsdGVkX1') ? rawQrText.replace(/\s+/g, '') : rawQrText;
 
     if (!courseNameInput) {
       return sendJson(res, 400, { error: 'Nama mata kuliah wajib diisi.' });
