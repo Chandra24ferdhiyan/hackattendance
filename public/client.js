@@ -32,17 +32,17 @@
     const existing = courses.find(
       (c) => c.code === cleanCode || c.name.toLowerCase() === cleanName.toLowerCase()
     );
-    const nextMeeting = Math.min(14, Math.max(Number(meetingNo) + 1 || 1, 1));
+    const chosenMeeting = Math.min(14, Math.max(Number(meetingNo) || 1, 1));
 
     if (existing) {
       existing.name = cleanName;
       existing.code = cleanCode;
-      existing.nextMeetingNo = Math.min(14, Math.max(existing.nextMeetingNo || 1, nextMeeting));
+      existing.lastMeetingNo = chosenMeeting;
     } else {
       courses.unshift({
         name: cleanName,
         code: cleanCode,
-        nextMeetingNo: nextMeeting,
+        lastMeetingNo: chosenMeeting,
       });
     }
     saveLocalCourses();
@@ -155,10 +155,8 @@
     if (!course) return;
     $('#courseInput').value = course.name;
     $('#courseCodeInput').value = course.code;
-    $('#meetingInput').value = Math.min(14, Math.max(1, Number(course.nextMeetingNo) || 1));
     setDropdownOpen(false);
     renderSuggestions();
-    renderMeetingOptions();
   }
 
   function renderSuggestions() {
@@ -304,8 +302,6 @@
     const matched = matchCourseByName(e.target.value);
     if (matched) {
       $('#courseCodeInput').value = matched.code;
-      $('#meetingInput').value = Math.min(14, Math.max(1, Number(matched.nextMeetingNo) || 1));
-      renderMeetingOptions();
     }
   });
 
@@ -342,8 +338,6 @@
       upsertLocalCourse(rawCourse, courseCode, meetingNo);
       activeSession = res.session;
       renderActiveQr();
-      $('#meetingInput').value = Math.min(14, meetingNo + 1);
-      renderMeetingOptions();
       toast(`QR Pertemuan ${meetingNo} berhasil dibuat!`, 'success');
     } catch (err) {
       errBox.textContent = err.message;

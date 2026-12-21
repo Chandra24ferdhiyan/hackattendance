@@ -315,6 +315,7 @@
 
     .card {
       padding: 26px 26px 28px;
+      z-index: 10;
     }
 
     .card-title {
@@ -772,16 +773,20 @@
       top: calc(100% + 6px);
       left: 0;
       right: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid rgba(11, 31, 68, 0.14);
+      z-index: 60;
+      background: #ffffff;
+      border: 1px solid rgba(11, 31, 68, 0.16);
       border-radius: 13px;
-      box-shadow: 0 18px 38px -10px rgba(11, 31, 68, 0.22);
-      max-height: 220px;
+      box-shadow: 0 20px 44px -10px rgba(11, 31, 68, 0.28);
+      max-height: 200px;
       overflow-y: auto;
       padding: 5px;
+    }
+
+    #meetingDropdown {
+      top: auto;
+      bottom: calc(100% + 6px);
+      max-height: 196px;
     }
 
     .course-dropdown-item {
@@ -849,6 +854,8 @@
 
     /* ---- ALAY FOOTER ---- */
     .alay-footer {
+      position: relative;
+      z-index: 1;
       margin-top: 26px;
       text-align: center;
       padding: 12px 10px 4px;
