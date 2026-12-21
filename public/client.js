@@ -108,56 +108,55 @@
     return courses.find((c) => c.name.toLowerCase() === target);
   }
 
+  function setDropdownOpen(open) {
+    const combo = $('#courseCombo');
+    const menu = $('#courseDropdown');
+    const btn = $('#courseDropdownBtn');
+    if (!combo || !menu || !btn) return;
+    combo.classList.toggle('open', open);
+    menu.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function fillCourseForm(course) {
     if (!course) return;
     $('#courseInput').value = course.name;
     $('#courseCodeInput').value = course.code;
     $('#meetingInput').value = course.nextMeetingNo || 1;
+    setDropdownOpen(false);
     renderSuggestions();
   }
 
   function renderSuggestions() {
-    $('#courseSuggestions').innerHTML = courses
-      .map((c) => `<option value="${esc(c.name)}"></option>`)
-      .join('');
-
-    const chipBox = $('#courseChipList');
-    if (!chipBox) return;
+    const menu = $('#courseDropdown');
+    if (!menu) return;
     if (courses.length === 0) {
-      chipBox.innerHTML = '';
-      chipBox.classList.add('hidden');
+      menu.innerHTML = `<div class="course-dropdown-empty">Belum ada mata kuliah tersimpan.</div>`;
       return;
     }
 
     const currentName = ($('#courseInput')?.value || '').trim().toLowerCase();
-    chipBox.classList.remove('hidden');
-    chipBox.innerHTML = courses
+    menu.innerHTML = courses
       .map((c, idx) => {
         const isActive = currentName && c.name.toLowerCase() === currentName;
         return `
-          <span class="course-chip${isActive ? ' active' : ''}" data-select-idx="${idx}" role="button" tabindex="0">
-            <span>${esc(c.name)}</span>
-            <span class="course-chip-del" data-del-idx="${idx}" title="Hapus mata kuliah" aria-label="Hapus ${esc(c.name)}">&times;</span>
-          </span>`;
+          <div class="course-dropdown-item${isActive ? ' active' : ''}" data-select-idx="${idx}" role="option" aria-selected="${isActive ? 'true' : 'false'}">
+            <span class="course-dropdown-name">${esc(c.name)}</span>
+            <span class="course-dropdown-meta">${esc(c.code)}</span>
+            <button type="button" class="course-dropdown-del" data-del-idx="${idx}" title="Hapus mata kuliah" aria-label="Hapus ${esc(c.name)}">&times;</button>
+          </div>`;
       })
       .join('');
 
-    chipBox.querySelectorAll('[data-select-idx]').forEach((el) => {
+    menu.querySelectorAll('[data-select-idx]').forEach((el) => {
       const idx = Number(el.dataset.selectIdx);
-      const selectCourse = (e) => {
+      el.onclick = (e) => {
         if (e.target.closest('[data-del-idx]')) return;
         fillCourseForm(courses[idx]);
       };
-      el.onclick = selectCourse;
-      el.onkeydown = (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectCourse(e);
-        }
-      };
     });
 
-    chipBox.querySelectorAll('[data-del-idx]').forEach((btn) => {
+    menu.querySelectorAll('[data-del-idx]').forEach((btn) => {
       btn.onclick = (e) => {
         e.stopPropagation();
         const idx = Number(btn.dataset.delIdx);
@@ -240,6 +239,19 @@
     }
     return trimmed;
   }
+
+  $('#courseDropdownBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = !$('#courseDropdown').classList.contains('hidden');
+    renderSuggestions();
+    setDropdownOpen(!isOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#courseCombo')) {
+      setDropdownOpen(false);
+    }
+  });
 
   $('#courseInput').addEventListener('input', (e) => {
     const matched = matchCourseByName(e.target.value);
