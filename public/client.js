@@ -206,9 +206,14 @@
       tab.classList.toggle('active', isActive);
       tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
-    $('#sessionFormWrap').classList.toggle('hidden', mode !== 'session');
-    $('#customFormWrap').classList.toggle('hidden', mode !== 'custom');
-    renderActiveQr();
+    const isCustom = mode === 'custom';
+    $('#sessionFormWrap').classList.toggle('hidden', isCustom);
+    $('#customFormWrap').classList.toggle('hidden', !isCustom);
+    $('#qrPanel').classList.toggle('hidden', isCustom);
+    document.querySelector('.gen-grid').classList.toggle('single-col', isCustom);
+    if (!isCustom) {
+      renderActiveQr();
+    }
   }
 
   function renderActiveQr() {
@@ -380,16 +385,14 @@
         nextMeetingNo: Number(res.session.meetingNo) + 1,
       };
       fillCourseForm(saved);
-      activeSession = { ...res.session, courseName };
       $('#customQrTextInput').value = '';
-      renderActiveQr();
-      toast(`${courseName} (P${res.session.meetingNo}) siap & otomatis masuk daftar matkul!`, 'success');
+      toast(`${courseName} berhasil ditambahkan ke daftar mata kuliah!`, 'success');
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove('hidden');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Tambahkan ke Presensi & QR';
+      btn.textContent = 'Tambahkan ke Daftar Matkul';
     }
   };
 

@@ -309,6 +309,11 @@
       align-items: stretch;
     }
 
+    .gen-grid.single-col {
+      grid-template-columns: minmax(0, 520px);
+      justify-content: center;
+    }
+
     .gen-grid > * {
       min-width: 0;
     }
@@ -997,7 +1002,7 @@
                 <label for="customQrTextInput">Teks Kode QR</label>
                 <textarea id="customQrTextInput" rows="4" class="form-control" placeholder="Paste Teks Kode QR" required></textarea>
               </div>
-              <button id="customSubmitBtn" type="submit" class="btn btn-primary btn-lg btn-block">Tambahkan ke Presensi &amp; QR</button>
+              <button id="customSubmitBtn" type="submit" class="btn btn-primary btn-lg btn-block">Tambahkan ke Daftar Matkul</button>
             </form>
           </div>
         </div>
